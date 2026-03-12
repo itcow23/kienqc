@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Accounts;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 
 class AccountService
@@ -49,10 +50,10 @@ class AccountService
     {
         DB::beginTransaction();
         try {
-            if (!isset($this->split['account']['password'])) {
-                $this->split['account']['password'] = bcrypt($this->defaultPassword());
+            if (empty($this->split['account']['password'])) {
+                $this->split['account']['password'] = Hash::make($this->defaultPassword());
             } else {
-                $this->split['account']['password'] = bcrypt($this->split['account']['password']);
+                $this->split['account']['password'] = Hash::make($this->split['account']['password']);
                 $this->split['account']['role_id'] = 2;
             }
             $account = $this->model->create($this->split['account']);

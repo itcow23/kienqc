@@ -53,7 +53,7 @@
                                       <!-- CỘT 1 -->
                                       @foreach ($interiors as $interior)
                                       <div class="col-md-3 col-12">
-                                          <h6 class="mega-title"><a href="#">{{ $interior->name }}</a></h6>
+                                          <h6 class="mega-title"><a href="{{ route('home.interior.show', $interior->slug) }}">{{ $interior->name }}</a></h6>
                                           @foreach ($interior->Categories as $subCategory)
                                           <a href="{{ route('home.category.show', $subCategory->slug) }}" class="mega-link">{{ $subCategory->name }}</a>
                                           @endforeach

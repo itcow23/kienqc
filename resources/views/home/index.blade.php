@@ -533,6 +533,8 @@
                                     <i class="fas fa-star text-primary"></i>
                                     <i class="fas fa-star text-primary"></i>
                                     <i class="fas fa-star text-primary"></i>
+                                    <i class="fas fa-star text-primary"></i>
+                                    <p>test</p>
                                 </div>
                             </div>
                         </div>
